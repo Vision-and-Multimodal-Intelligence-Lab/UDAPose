@@ -17,11 +17,16 @@ Official implementation of the paper
     uv sync
     ```
 
-    Or you can still use `pip` as following
+    With `pip`, install the build dependencies before compiling xtcocotools:
 
     ```bash
-    pip install -r requirements.txt
+    python -m pip install "numpy<2.3" "cython~=3.1.5" setuptools wheel
+    python -m pip install --no-build-isolation xtcocotools==1.14.3
+    python -m pip install -r requirements.txt
     ```
+
+    Python 3.12 requires a C compiler to build xtcocotools. `uv sync` supplies
+    its NumPy and Cython build dependencies through `pyproject.toml`.
 
 2. After that, you should compile and install the CUDA kernel for `deformable attention`.
 
@@ -74,6 +79,38 @@ Official implementation of the paper
     ```
 
 You may also want to edit `test.sh` to evaluate on one subset.
+
+### Evaluation
+
+ExLPose uses `xtcocotools==1.14.3` with `iouType="keypoints"`, the original
+14-joint sigmas, and `use_area=False`. Ground-truth area is therefore
+`bbox_width * bbox_height * 0.53`. Its annotations have `crowdIndex=0` for every
+image, so CrowdPose's easy/medium/hard groups do not provide a difficulty split
+for ExLPose. LL-N, LL-H, and LL-E remain separate annotation files.
+
+The keypoint entries in `coco_eval_keypoints_detr` follow the evaluator's order:
+
+- ExLPose: AP, AP50, AP75, AP-medium, AP-large, AR, AR50, AR75, AR-medium, AR-large.
+- CrowdPose and EHPT: AP, AP50, AP75, AR, AR50, AR75, AP-easy, AP-medium, AP-hard.
+  These last three groups use `crowdIndex`; empty groups return `-1`.
+
+CrowdPose and EHPT retain CrowdPose's `num_keypoints` ignore rule. Their group
+metrics use the per-image evaluation records gathered across batches and ranks.
+COCO and HumanArt continue to use pycocotools.
+
+Results can differ from evaluations made with the former CrowdPose dependency.
+xtcocotools correctly counts matches to annotation ID `0`, which the former
+implementation treated as unmatched. This can improve affected AP values,
+but does not imply that every AP increases. Compare the same saved predictions
+when checking historical results. No model weights or training changes are
+required for this evaluator migration.
+
+The evaluator regression tests run on CPU after installing the project
+dependencies:
+
+```bash
+uv run --with pytest python -m pytest tests/test_pose_eval.py
+```
 
 ## 🏋🏼 Train
 

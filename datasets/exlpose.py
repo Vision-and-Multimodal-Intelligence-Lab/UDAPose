@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 import torch
 import torch.utils.data
-from crowdposetools.coco import COCO
+from xtcocotools.coco import COCO
 from numpy.core.defchararray import array
 from PIL import Image
 from torchvision.transforms.v2 import functional as F

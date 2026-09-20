@@ -2,7 +2,7 @@ accelerate~=1.10.1
 addict~=2.4.0
 aim~=3.29.1
 albumentationsx~=2.0.10
-crowdposetools @ git+https://github.com/arsity/CrowdPose.git@687958be4507d04fffeae39168bae52e58e86352#subdirectory=crowdpose-api/PythonAPI
+xtcocotools==1.14.3
 cython~=3.1.5
 diffusers~=0.35.1
 einops~=0.8.1

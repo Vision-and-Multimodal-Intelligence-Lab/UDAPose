@@ -4,10 +4,10 @@ import os
 
 import numpy as np
 import torch
-from crowdposetools.coco import COCO
-from crowdposetools.cocoeval import COCOeval
+from xtcocotools.coco import COCO
 
 from util.misc import all_gather
+from util.pose_eval import PoseCOCOeval
 
 
 class CocoEvaluator(object):
@@ -36,8 +36,8 @@ class CocoEvaluator(object):
         self.iou_types = iou_types
         self.coco_eval = {}
         for iou_type in iou_types:
-            self.coco_eval[iou_type] = COCOeval(coco_gt, iouType=iou_type)
-            self.coco_eval[iou_type].useCats = useCats
+            self.coco_eval[iou_type] = PoseCOCOeval(coco_gt, iouType=iou_type)
+            self.coco_eval[iou_type].params.useCats = useCats
 
         self.img_ids = []
         self.eval_imgs = {k: [] for k in iou_types}

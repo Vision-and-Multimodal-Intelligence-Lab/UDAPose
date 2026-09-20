@@ -6,7 +6,7 @@ import json
 import random
 from os import path
 
-from crowdposetools.coco import COCO
+from xtcocotools.coco import COCO
 from tqdm import tqdm
 
 EXLPOSE_ROOT = "/datapool/datasets/ExLPose"

@@ -11,7 +11,7 @@ import albumentations as A
 import cv2
 import numpy as np
 import torch
-from crowdposetools.coco import COCO
+from xtcocotools.coco import COCO
 from torch.utils.data import DataLoader, Dataset
 
 from util.suppress_stdout import suppress_stdout

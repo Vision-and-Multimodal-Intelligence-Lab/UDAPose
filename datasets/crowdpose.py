@@ -8,7 +8,7 @@ import numpy as np
 import torch
 import torch.utils.data
 import torchvision
-from crowdposetools.coco import COCO
+from xtcocotools.coco import COCO
 from numpy.core.defchararray import array
 from PIL import Image
 

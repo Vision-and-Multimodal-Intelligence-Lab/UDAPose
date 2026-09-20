@@ -4,10 +4,10 @@ import os
 
 import numpy as np
 import torch
-from crowdposetools.coco import COCO
-from crowdposetools.cocoeval import COCOeval
+from xtcocotools.coco import COCO
 
 from util.misc import all_gather
+from util.pose_eval import PoseCOCOeval
 
 
 class CocoEvaluator(object):
@@ -21,8 +21,9 @@ class CocoEvaluator(object):
         self.iou_types = iou_types
         self.coco_eval = {}
         for iou_type in iou_types:
-            self.coco_eval[iou_type] = COCOeval(coco_gt, iouType=iou_type)
-            self.coco_eval[iou_type].useCats = useCats
+            eval_type = "keypoints_crowd" if iou_type == "keypoints" else iou_type
+            self.coco_eval[iou_type] = PoseCOCOeval(coco_gt, iouType=eval_type)
+            self.coco_eval[iou_type].params.useCats = useCats
 
         self.img_ids = []
         self.eval_imgs = {k: [] for k in iou_types}
@@ -249,7 +250,7 @@ def evaluate(self):
 
     if p.iouType == "segm" or p.iouType == "bbox":
         computeIoU = self.computeIoU
-    elif p.iouType == "keypoints":
+    elif p.iouType in ("keypoints", "keypoints_crowd"):
         computeIoU = self.computeOks
     self.ious = {(imgId, catId): computeIoU(imgId, catId) for imgId in p.imgIds for catId in catIds}
 
